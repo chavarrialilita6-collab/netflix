@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi Día</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f1f7fc;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Encabezado */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 30px;
+      background: #ffffff;
+      border-bottom: 2px solid #d0d8e0;
+    }
+
+    .perfil {
+      
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-image: url(Logo\ _MS_\ con\ ícono\ de\ lista.png);
+      background-size: 100%;
+      background-repeat: no-repeat;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: bold;
+      color: #1d2a3a;
+      margin: 0;
+    }
+
+    .menu {
+      width: 30px;
+      height: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .menu span {
+      height: 4px;
+      background: #1d2a3a;
+      border-radius: 2px;
+    }
+
+    /* Contenedor de agregar tarea */
+    .nueva-tarea {
+      width: 80%;
+      margin: 20px auto;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .nueva-tarea input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .nueva-tarea button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      background: #3a9bdc;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .nueva-tarea button:hover {
+      background: #287ab8;
+    }
+
+    /* Tabla */
+    table {
+      width: 80%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      text-align: center;
+    }
+
+    th {
+      background: #a8b8ff;
+      color: #fff;
+      padding: 10px;
+    }
+
+    td {
+      border: 1px solid #ccc;
+      padding: 12px;
+      background: #e8ecff;
+    }
+
+    .tabla-btn {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      background: #3a9bdc;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .tabla-btn:hover {
+      background: #287ab8;
+    }
+
+    /* Contacto */
+    .contacto {
+      background: linear-gradient(135deg, #0a3d62, #1e5f9c);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .contacto h2 {
+      margin-bottom: 15px;
+    }
+
+    form {
+      max-width: 400px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    input, textarea {
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .contacto button {
+      background: #3a9bdc;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .contacto button:hover {
+      background: #287ab8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Encabezado -->
+  <header>
+    <div class="perfil"></div>
+    <h1>MI DÍA</h1>
+    <div class="menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </header>
+
+  <!-- Campo para agregar nueva tarea -->
+  <div class="nueva-tarea">
+    <input type="text" id="nuevaTareaInput" placeholder="Escribe una nueva tarea...">
+    <button onclick="agregarTarea()">➕ Agregar</button>
+  </div>
+
+  <!-- Tabla de tareas -->
+  <table id="tablaTareas">
+    <tr>
+      <th>Tarea</th>
+      <th>Acción</th>
+    </tr>
+    <tr>
+      <td>Tarea 1</td>
+      <td><button class="tabla-btn" onclick="eliminarFila(this)">✔ Terminar</button></td>
+    </tr>
+    <tr>
+      <td>Tarea 2</td>
+      <td><button class="tabla-btn" onclick="eliminarFila(this)">✔ Terminar</button></td>
+    </tr>
+    <tr>
+      <td>Tarea 3</td>
+      <td><button class="tabla-btn" onclick="eliminarFila(this)">✔ Terminar</button></td>
+    </tr>
+  </table>
+
+  <!-- Sección contacto -->
+  <div class="contacto">
+    <h2>Contáctanos</h2>
+    <p>¿Tienes alguna pregunta, sugerencia o quieres saber más?  
+    ¡Envíanos un mensaje! Estamos aquí para escucharte.</p>
+
+    <form>
+      <input type="text" placeholder="Tu nombre" required>
+      <input type="email" placeholder="Tu correo electrónico" required>
+      <input type="text" placeholder="Asunto">
+      <textarea placeholder="Escribe tu mensaje aquí..." rows="4"></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+  </div>
+
+  <!-- Script -->
+  <script>
+    function eliminarFila(boton) {
+      let fila = boton.parentNode.parentNode;
+      fila.remove();
+    }
+
+    function agregarTarea() {
+      let input = document.getElementById("nuevaTareaInput");
+      let texto = input.value.trim();
+      if (texto === "") {
+        alert("Por favor escribe una tarea antes de agregarla.");
+        return;
+      }
+
+      let tabla = document.getElementById("tablaTareas");
+      let nuevaFila = tabla.insertRow(-1);
+
+      let celda1 = nuevaFila.insertCell(0);
+      let celda2 = nuevaFila.insertCell(1);
+
+      celda1.textContent = texto;
+      celda2.innerHTML = '<button class="tabla-btn" onclick="eliminarFila(this)">✔ Terminar</button>';
+
+      input.value = "";
+    }
+  </script>
+
+</body>
+</html>
